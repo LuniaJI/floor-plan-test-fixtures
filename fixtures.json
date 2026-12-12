@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "coordinate_units": "mm",
+  "axis": "x right, y down",
+  "closure": "implicit",
+  "cases": [
+    {
+      "id": "01-rectangle",
+      "label": "Calibration rectangle",
+      "vertices_mm": [[0, 0], [8000, 0], [8000, 6000], [0, 6000]],
+      "expected": {"area_mm2": 48000000, "perimeter_mm": 28000, "winding": "clockwise"}
+    },
+    {
+      "id": "02-recess",
+      "label": "Boxed-out corner",
+      "vertices_mm": [[0, 0], [5400, 0], [5400, 3350], [4200, 3350], [4200, 4000], [0, 4000]],
+      "expected": {"area_mm2": 20820000, "perimeter_mm": 18800, "winding": "clockwise"}
+    },
+    {
+      "id": "03-mirror",
+      "label": "Reflected corner",
+      "vertices_mm": [[5400, 0], [0, 0], [0, 3350], [1200, 3350], [1200, 4000], [5400, 4000]],
+      "expected": {"area_mm2": 20820000, "perimeter_mm": 18800, "winding": "counterclockwise"}
+    },
+    {
+      "id": "04-offset",
+      "label": "Offset rectangle",
+      "vertices_mm": [[-2345, -2675], [780, -2675], [780, 75], [-2345, 75]],
+      "expected": {"area_mm2": 8593750, "perimeter_mm": 11750, "winding": "clockwise"}
+    },
+    {
+      "id": "05-notch",
+      "label": "Central notch",
+      "vertices_mm": [[0, 0], [6600, 0], [6600, 4500], [4400, 4500], [4400, 2900], [2200, 2900], [2200, 4500], [0, 4500]],
+      "expected": {"area_mm2": 26180000, "perimeter_mm": 25400, "winding": "clockwise"}
+    },
+    {
+      "id": "06-chamfer",
+      "label": "Clipped corner",
+      "vertices_mm": [[0, 0], [6000, 0], [6000, 2400], [4800, 4000], [0, 4000]],
+      "expected": {"area_mm2": 23040000, "perimeter_mm": 19200, "winding": "clockwise"}
+    }
+  ]
+}
