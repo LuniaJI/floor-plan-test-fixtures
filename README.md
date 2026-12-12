@@ -1,15 +1,17 @@
-# Floor plan fixtures: six rooms you can check by hand
+# HouseSpaceAI Floor Plan Test Fixtures
 
-A planner reports **21.60 m²**. The room is actually **20.82 m²**. Did it measure the room, or just the box around it?
+**[Open HouseSpaceAI](https://www.housespaceai.app/)** · [Print the A4 worksheet](floor-plan-checks.pdf) · [Download the fixture data](fixtures.json)
 
-Use these six synthetic outlines to check a drawing tool, a geometry function or a student's calculations. The examples include a corner recess, a mirrored room, a negative origin, an internal notch and a sloping wall. Nothing needs to be uploaded.
+A planner reports **21.60 m²**. Trace the same room’s actual boundary and you get **20.82 m²**. The missing corner is a quick way to tell whether a tool traced the room or measured the box around it.
 
-![Six measured room outlines: print worksheet with dimensions in metres](drawings/worksheet.svg)
+This free reference pack from HouseSpaceAI gives developers, designers, and students six synthetic floor plans with exact answers. Test a drawing tool or geometry function against a corner recess, a mirrored outline, negative coordinates, a wall notch, and a sloping edge. The worksheet, JSON, and Python verifier work offline without an account.
+
+![Six floor plan test fixtures with dimensions and a print scale](drawings/worksheet.svg)
 
 ## Run a comparison
 
 1. Print [the A4 worksheet](floor-plan-checks.pdf) at **actual size**. Page 1 has questions; page 2 has answers. The 5 m scale bar should be 40 mm on paper. You can also enter coordinates directly from [fixtures.json](fixtures.json).
-2. Trace each floor's inside boundary once. For a raster import, calibrate to a labeled dimension and check a perpendicular one. Use the **centreline of the drawn outline**; don't add wall thickness. For a calculator that accepts only right angles, skip the sloping wall and record the limitation instead of inventing a result.
+2. Trace each floor's inside boundary once. For a raster import, calibrate to a labeled dimension and check a perpendicular one. Trace the centre of the printed stroke, which represents the inside boundary; don't add wall thickness. For a calculator that accepts only right angles, skip the sloping wall and record the limitation instead of inventing a result.
 3. Run the reference check with Python 3.9+ (standard library only). To check an app's six area readings, copy [readings.example.json](readings.example.json), replace each number with your result in square metres, then run the second command with your file name.
 
 ```sh
@@ -39,6 +41,6 @@ For a quick check, change the value for case 02 to 21.60. The output should flag
 - The expected values are exact: divide `area_mm2` by 1,000,000 and `perimeter_mm` by 1,000. The verifier uses the shoelace formula and sums Euclidean edge lengths. All supplied edges have whole-millimetre lengths; the verifier is meant for this fixture set, not general polygon validation.
 - Every area is the interior inside the stated boundary. There are no walls, door deductions or stacked floors. This is a geometry exercise, not a building-code, legal-area or construction assessment.
 
-## Worked examples
+## Learn the method
 
-HouseSpaceAI's [six measured corners and door-offset exercise](https://www.housespaceai.app/blog/turn-sketch-into-floor-plan) uses the coordinates in case 02. For a different layout, see the [floor-area calculation guide](https://www.housespaceai.app/blog/calculate-floor-area-from-plan). The fixtures and answers work offline without either page.
+HouseSpaceAI’s [six measured corners and door-offset exercise](https://www.housespaceai.app/blog/turn-sketch-into-floor-plan) uses the coordinates in case 02. For a different layout, see the [floor-area calculation guide](https://www.housespaceai.app/blog/calculate-floor-area-from-plan). The fixtures and answers work offline without either page.
